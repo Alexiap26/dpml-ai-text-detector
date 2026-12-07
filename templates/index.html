@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI-Text Detector Comparison Platform</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div id="disclaimer-modal" class="modal-overlay">
+  <div class="modal-box">
+    <h2>Before you continue</h2>
+    <p class="disclaimer-text">{{ disclaimer }}</p>
+    <button id="ack-btn">I understand</button>
+  </div>
+</div>
+
+<header>
+  <h1>AI-Text Detector Comparison Platform</h1>
+  <p class="subtitle">Demo build for Report 2 &mdash; Features: Privacy (PII scrubbing) &amp; Accountability (disclaimer + appeal report)</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>1. Paste text to analyze</h2>
+    <textarea id="input-text" rows="8" placeholder="Paste a text sample here. Try including a name or email to see the privacy scrubbing in action.">Hi, I'm Jordan Baker and you can reach me at jordan.baker@example.com. I wanted to share some thoughts on public libraries. Furthermore, it is important to note that libraries have continuously adapted to new technologies. In conclusion, the role of the public library remains essential to community life.</textarea>
+    <div class="button-row">
+      <button id="analyze-btn">Analyze text</button>
+      <button id="appeal-btn" class="secondary">Generate appeal report</button>
+    </div>
+  </section>
+
+  <section id="privacy-panel" class="panel feature-panel hidden">
+    <h2>Feature 1 &mdash; Privacy: scrubbing before external calls</h2>
+    <p class="feature-note">Principle 3 (Privacy &amp; Security), Report 1. The text below is what was actually sent to the simulated detector APIs &mdash; redacted <em>before</em> transmission.</p>
+    <div id="redaction-summary"></div>
+    <pre id="scrubbed-text" class="scrubbed-box"></pre>
+  </section>
+
+  <section id="results-panel" class="panel feature-panel hidden">
+    <h2>Detection results (per detector)</h2>
+    <table id="results-table">
+      <thead>
+        <tr><th>Detector</th><th>Version</th><th>Score</th><th>Verdict</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="appeal-panel" class="panel feature-panel hidden">
+    <h2>Feature 2 &mdash; Accountability: appeal report</h2>
+    <p class="feature-note">Principle 4 (Accountability &amp; Human-in-the-Loop), Report 1. Shows scoring variance across detectors so a wrongly-flagged author has evidence to appeal.</p>
+    <div id="appeal-content"></div>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
