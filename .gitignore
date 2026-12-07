@@ -7,3 +7,4 @@ package.json
 package-lock.json
 .idea/
 report2.zip
+.claude/
